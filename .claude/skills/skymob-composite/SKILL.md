@@ -505,19 +505,12 @@ the spec asserts the composition codes are absent for every layout setting too:
 ```ts
 import { mockRepository } from "@skymobdev/cad-mock"
 import { BOARD_MATERIAL_SLOT, makeBoardParam } from "@skymobdev/sdk/authoring"
-import { baseOracle, createModuleTestbed, fuzzModule, loadStandardCatalog } from "@skymobdev/sdk/testing"
+import { baseOracle, createLibraryTestbed, fuzzModule } from "@skymobdev/sdk/testing"
 import { describe, expect, it } from "vitest"
-import { libMain } from "../src"
+import * as library from "../src"
 import { makeModuleRef } from "../src/info"
 
-const standard = loadStandardCatalog()
-const testbed = createModuleTestbed({
-  repository: mockRepository,
-  hardware: standard.hardwareMain ? [standard.hardwareMain] : [],
-  joins: standard.joinMain ? [standard.joinMain] : [],
-  rules: standard.rulesMain ? [standard.rulesMain] : [],
-  libraries: [...(standard.libMain ? [standard.libMain] : []), libMain],
-})
+const testbed = createLibraryTestbed(library, { repository: mockRepository })
 const ref = makeModuleRef("drawer-and-door-unit")
 const [first, second] = mockRepository.searchBoards()
 const boardRef = (id: string) => ({ isRef: true, refKind: "board", id }) as const
@@ -576,6 +569,10 @@ Run, in order, after every change:
 | 3 | `npx vitest run` | every spec passes |
 | 4 | `npx tsc --noEmit` | there is no output |
 | 5 | `npx skymob-lib dev` | in the workbench each cell holds the right module and each setting moves what it should |
+
+Before calling a module done, soak it: `npx skymob-lib soak --module <module-id>` fuzzes the built
+module with random configurations for 10 minutes and also fails pieces that run into each other.
+`skymob-testing` covers the soak, its settings and its saved failures.
 
 `check` loads the bundle in the SES sandbox, materializes every module with default params, then
 fuzzes each with 25 configurations. For a composite:

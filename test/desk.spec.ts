@@ -8,27 +8,17 @@ import {
 } from "@skymobdev/sdk/authoring"
 import {
   baseOracle,
-  composeOracles,
-  createModuleTestbed,
-  deepCollisionOracle,
+  createLibraryTestbed,
   flattenPieceNodes,
   fuzzModule,
-  loadStandardCatalog,
-  type Oracle,
+  soakOracle,
 } from "@skymobdev/sdk/testing"
 import { Box3, Vector2, Vector3 } from "three"
 import { describe, expect, it } from "vitest"
-import { libMain, makeModuleRef } from "../src"
+import * as library from "../src"
 
-const standard = loadStandardCatalog()
-const testbed = createModuleTestbed({
-  repository: mockRepository,
-  hardware: standard.hardwareMain ? [standard.hardwareMain] : [],
-  joins: standard.joinMain ? [standard.joinMain] : [],
-  rules: standard.rulesMain ? [standard.rulesMain] : [],
-  libraries: [...(standard.libMain ? [standard.libMain] : []), libMain],
-})
-const DESK = makeModuleRef("desk")
+const testbed = createLibraryTestbed(library, { repository: mockRepository })
+const DESK = library.makeModuleRef("desk")
 
 const board = (id: string) => ({ isRef: true, refKind: "board", id })
 /** A 25 mm top on 18 mm sides and beam. */
@@ -76,12 +66,6 @@ const placedHoles = (mat: MaterializationResult) => {
     return [{ group: work.matchingGroup, name, entry, normal }]
   })
 }
-
-/** What `skymob-lib check` accepts: no pieces is fine when an error says why. */
-const declinesWithError: Oracle = (input) =>
-  baseOracle(input).filter(
-    (v) => v.kind !== "empty-tree" || !input.diagnostics.some((d) => d.severity === "error")
-  )
 
 const errorOf = (params: Record<string, unknown>) =>
   testbed.materialize(DESK, params).diagnostics.find((d) => d.severity === "error")
@@ -209,7 +193,8 @@ describe("desk", () => {
       baseline: {},
       seed: 1,
       numRuns: 200,
-      oracle: composeOracles(declinesWithError, deepCollisionOracle),
+      // What `skymob-lib soak` fails a configuration for, pieces running into each other included.
+      oracle: soakOracle(),
     })
     expect(run.violations ?? [], JSON.stringify(run.counterexample)).toEqual([])
   })
