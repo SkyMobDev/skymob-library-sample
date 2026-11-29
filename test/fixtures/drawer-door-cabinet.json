@@ -134,6 +134,50 @@
     }
    },
    {
+    "id": "testbed-1-top-front-vertical-node",
+    "role": "piece.top-stretcher-front-vertical",
+    "piece": {
+     "uid": "testbed-1-top-front-vertical",
+     "width": 568,
+     "height": 100,
+     "thickness": 16,
+     "grain": 0
+    },
+    "material": "__MISSING__",
+    "edges": [
+     {
+      "edge": 3,
+      "treatment": {
+       "type": "edgeband",
+       "material": {
+        "id": "__MISSING__",
+        "name": "Missing Edgeband Material",
+        "category": "edgeband",
+        "thickness": 1,
+        "appearance": {
+         "type": "missing"
+        }
+       },
+       "profile": "flat",
+       "inset": 0
+      }
+     }
+    ],
+    "transform": {
+     "position": {
+      "x": 0,
+      "y": 550,
+      "z": 267
+     },
+     "rotation": [
+      -0.707,
+      0,
+      0,
+      0.707
+     ]
+    }
+   },
+   {
     "id": "testbed-1-back-top-node",
     "role": "piece.back-stretcher-top",
     "piece": {
@@ -568,50 +612,6 @@
       0.707
      ]
     }
-   },
-   {
-    "id": "testbed-1-door-topStile-top-rail-node",
-    "role": "piece.top-rail",
-    "piece": {
-     "uid": "testbed-1-door-topStile-top-rail",
-     "width": 568,
-     "height": 100,
-     "thickness": 16,
-     "grain": 0
-    },
-    "material": "__MISSING__",
-    "edges": [
-     {
-      "edge": 2,
-      "treatment": {
-       "type": "edgeband",
-       "material": {
-        "id": "__MISSING__",
-        "name": "Missing Edgeband Material",
-        "category": "edgeband",
-        "thickness": 1,
-        "appearance": {
-         "type": "missing"
-        }
-       },
-       "profile": "flat",
-       "inset": 0
-      }
-     }
-    ],
-    "transform": {
-     "position": {
-      "x": 0,
-      "y": 550,
-      "z": 267
-     },
-     "rotation": [
-      -0.707,
-      0,
-      0,
-      0.707
-     ]
-    }
    }
   ],
   "diagnostics": [
@@ -748,6 +748,50 @@
       0,
       0,
       0.707,
+      0.707
+     ]
+    }
+   },
+   {
+    "id": "testbed-2-top-front-vertical-node",
+    "role": "piece.top-stretcher-front-vertical",
+    "piece": {
+     "uid": "testbed-2-top-front-vertical",
+     "width": 568,
+     "height": 100,
+     "thickness": 16,
+     "grain": 0
+    },
+    "material": "__MISSING__",
+    "edges": [
+     {
+      "edge": 3,
+      "treatment": {
+       "type": "edgeband",
+       "material": {
+        "id": "__MISSING__",
+        "name": "Missing Edgeband Material",
+        "category": "edgeband",
+        "thickness": 1,
+        "appearance": {
+         "type": "missing"
+        }
+       },
+       "profile": "flat",
+       "inset": 0
+      }
+     }
+    ],
+    "transform": {
+     "position": {
+      "x": 0,
+      "y": 850,
+      "z": 267
+     },
+     "rotation": [
+      -0.707,
+      0,
+      0,
       0.707
      ]
     }
@@ -1187,50 +1231,6 @@
       0.707
      ]
     }
-   },
-   {
-    "id": "testbed-2-door-topStile-top-rail-node",
-    "role": "piece.top-rail",
-    "piece": {
-     "uid": "testbed-2-door-topStile-top-rail",
-     "width": 568,
-     "height": 100,
-     "thickness": 16,
-     "grain": 0
-    },
-    "material": "__MISSING__",
-    "edges": [
-     {
-      "edge": 2,
-      "treatment": {
-       "type": "edgeband",
-       "material": {
-        "id": "__MISSING__",
-        "name": "Missing Edgeband Material",
-        "category": "edgeband",
-        "thickness": 1,
-        "appearance": {
-         "type": "missing"
-        }
-       },
-       "profile": "flat",
-       "inset": 0
-      }
-     }
-    ],
-    "transform": {
-     "position": {
-      "x": 0,
-      "y": 850,
-      "z": 267
-     },
-     "rotation": [
-      -0.707,
-      0,
-      0,
-      0.707
-     ]
-    }
    }
   ],
   "diagnostics": [
@@ -1391,6 +1391,58 @@
       0,
       0,
       0.707,
+      0.707
+     ]
+    }
+   },
+   {
+    "id": "testbed-3-top-front-vertical-node",
+    "role": "piece.top-stretcher-front-vertical",
+    "piece": {
+     "uid": "testbed-3-top-front-vertical",
+     "width": 550,
+     "height": 100,
+     "thickness": 25,
+     "grain": 1
+    },
+    "material": "oak-25",
+    "edges": [
+     {
+      "edge": 3,
+      "treatment": {
+       "type": "edgeband",
+       "material": {
+        "id": "white-edge",
+        "name": "White ABS 0.5mm",
+        "category": "edgeband",
+        "tags": [
+         "abs",
+         "white",
+         "budget"
+        ],
+        "thickness": 0.5,
+        "appearance": {
+         "type": "color-texture",
+         "color": "#FFFFFF"
+        },
+        "tier": "economy",
+        "aiContext": "Fita ABS branca lisa, 0,5 mm."
+       },
+       "profile": "flat",
+       "inset": 0
+      }
+     }
+    ],
+    "transform": {
+     "position": {
+      "x": 0,
+      "y": 550,
+      "z": 262.5
+     },
+     "rotation": [
+      -0.707,
+      0,
+      0,
       0.707
      ]
     }
@@ -1926,58 +1978,6 @@
       0.707
      ]
     }
-   },
-   {
-    "id": "testbed-3-door-topStile-top-rail-node",
-    "role": "piece.top-rail",
-    "piece": {
-     "uid": "testbed-3-door-topStile-top-rail",
-     "width": 550,
-     "height": 100,
-     "thickness": 25,
-     "grain": 1
-    },
-    "material": "oak-25",
-    "edges": [
-     {
-      "edge": 2,
-      "treatment": {
-       "type": "edgeband",
-       "material": {
-        "id": "white-edge",
-        "name": "White ABS 0.5mm",
-        "category": "edgeband",
-        "tags": [
-         "abs",
-         "white",
-         "budget"
-        ],
-        "thickness": 0.5,
-        "appearance": {
-         "type": "color-texture",
-         "color": "#FFFFFF"
-        },
-        "tier": "economy",
-        "aiContext": "Fita ABS branca lisa, 0,5 mm."
-       },
-       "profile": "flat",
-       "inset": 0
-      }
-     }
-    ],
-    "transform": {
-     "position": {
-      "x": 0,
-      "y": 550,
-      "z": 262.5
-     },
-     "rotation": [
-      -0.707,
-      0,
-      0,
-      0.707
-     ]
-    }
    }
   ],
   "diagnostics": [
@@ -2138,6 +2138,58 @@
       0,
       0,
       0.707,
+      0.707
+     ]
+    }
+   },
+   {
+    "id": "testbed-4-top-front-vertical-node",
+    "role": "piece.top-stretcher-front-vertical",
+    "piece": {
+     "uid": "testbed-4-top-front-vertical",
+     "width": 750,
+     "height": 100,
+     "thickness": 25,
+     "grain": 1
+    },
+    "material": "oak-25",
+    "edges": [
+     {
+      "edge": 3,
+      "treatment": {
+       "type": "edgeband",
+       "material": {
+        "id": "white-edge",
+        "name": "White ABS 0.5mm",
+        "category": "edgeband",
+        "tags": [
+         "abs",
+         "white",
+         "budget"
+        ],
+        "thickness": 0.5,
+        "appearance": {
+         "type": "color-texture",
+         "color": "#FFFFFF"
+        },
+        "tier": "economy",
+        "aiContext": "Fita ABS branca lisa, 0,5 mm."
+       },
+       "profile": "flat",
+       "inset": 0
+      }
+     }
+    ],
+    "transform": {
+     "position": {
+      "x": 0,
+      "y": 1150,
+      "z": 212.5
+     },
+     "rotation": [
+      -0.707,
+      0,
+      0,
       0.707
      ]
     }
@@ -2665,58 +2717,6 @@
       "x": 4.5,
       "y": 688.5,
       "z": 236
-     },
-     "rotation": [
-      -0.707,
-      0,
-      0,
-      0.707
-     ]
-    }
-   },
-   {
-    "id": "testbed-4-door-topStile-top-rail-node",
-    "role": "piece.top-rail",
-    "piece": {
-     "uid": "testbed-4-door-topStile-top-rail",
-     "width": 750,
-     "height": 100,
-     "thickness": 25,
-     "grain": 1
-    },
-    "material": "oak-25",
-    "edges": [
-     {
-      "edge": 2,
-      "treatment": {
-       "type": "edgeband",
-       "material": {
-        "id": "white-edge",
-        "name": "White ABS 0.5mm",
-        "category": "edgeband",
-        "tags": [
-         "abs",
-         "white",
-         "budget"
-        ],
-        "thickness": 0.5,
-        "appearance": {
-         "type": "color-texture",
-         "color": "#FFFFFF"
-        },
-        "tier": "economy",
-        "aiContext": "Fita ABS branca lisa, 0,5 mm."
-       },
-       "profile": "flat",
-       "inset": 0
-      }
-     }
-    ],
-    "transform": {
-     "position": {
-      "x": 0,
-      "y": 1150,
-      "z": 212.5
      },
      "rotation": [
       -0.707,

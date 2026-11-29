@@ -1,24 +1,16 @@
 import { mockRepository } from "@skymobdev/cad-mock"
 import { BOARD_MATERIAL_SLOT, makeBoardParam } from "@skymobdev/sdk/authoring"
 import {
-  createModuleTestbed,
+  createLibraryTestbed,
   flattenPieceNodes,
-  loadStandardCatalog,
   type TestMaterialization,
 } from "@skymobdev/sdk/testing"
 import { describe, expect, it } from "vitest"
-import { libMain, makeModuleRef } from "../src"
-import stdlibBuild from "./fixtures/stdlib-drawer-door-cabinet.json"
+import * as library from "../src"
+import recorded from "./fixtures/drawer-door-cabinet.json"
 
-const standard = loadStandardCatalog()
-const testbed = createModuleTestbed({
-  repository: mockRepository,
-  hardware: standard.hardwareMain ? [standard.hardwareMain] : [],
-  joins: standard.joinMain ? [standard.joinMain] : [],
-  rules: standard.rulesMain ? [standard.rulesMain] : [],
-  libraries: [...(standard.libMain ? [standard.libMain] : []), libMain],
-})
-const CABINET = makeModuleRef("drawer-door-cabinet")
+const testbed = createLibraryTestbed(library, { repository: mockRepository })
+const CABINET = library.makeModuleRef("drawer-door-cabinet")
 
 const board = (id: string) => ({ isRef: true, refKind: "board", id })
 const edge = (id: string) => ({ isRef: true, refKind: "edge", id })
@@ -27,8 +19,8 @@ const materials = {
   frontMaterial: { board: board("walnut-18"), edges: edge("white-edge") },
 }
 
-/** The parameter sets `fixtures/stdlib-drawer-door-cabinet.json` was recorded with. */
-const CASES: Record<keyof typeof stdlibBuild, Record<string, unknown>> = {
+/** The parameter sets `fixtures/drawer-door-cabinet.json` was recorded with. */
+const CASES: Record<keyof typeof recorded, Record<string, unknown>> = {
   defaults: {},
   sized: { width: 600, height: 900, depth: 550 },
   materials,
@@ -58,10 +50,10 @@ const describeBuild = ({ mat, diagnostics }: TestMaterialization) =>
   )
 
 describe("drawer-door-cabinet", () => {
-  it("builds what the standard catalog's model built, for each recorded parameter set", () => {
+  it("builds the recorded pieces for each recorded parameter set", () => {
     for (const [name, params] of Object.entries(CASES)) {
       const built = describeBuild(testbed.materialize(CABINET, params))
-      expect(built, name).toEqual(stdlibBuild[name as keyof typeof stdlibBuild])
+      expect(built, name).toEqual(recorded[name as keyof typeof recorded])
     }
   })
 

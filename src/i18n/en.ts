@@ -29,11 +29,6 @@ export const libraryEn = defineTranslations({
     label: "Door",
     description: "Configuration for the pivot door section at the top.",
   },
-  "drawer-door-cabinet.topStile": {
-    type: TranslatedItemType.Parameter,
-    label: "Top Stile",
-    description: "Configuration for the top stile frame on the door section.",
-  },
   "drawer-door-cabinet.structuralMaterial": {
     type: TranslatedItemType.Parameter,
     label: "Structural Material",

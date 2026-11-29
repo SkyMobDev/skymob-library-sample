@@ -30,11 +30,6 @@ export const libraryPt = defineTranslations({
     label: "Porta",
     description: "Configuração da seção de porta de giro na parte superior.",
   },
-  "drawer-door-cabinet.topStile": {
-    type: TranslatedItemType.Parameter,
-    label: "Travessa Superior",
-    description: "Configuração da travessa superior na seção da porta.",
-  },
   "drawer-door-cabinet.structuralMaterial": {
     type: TranslatedItemType.Parameter,
     label: "Material Estrutural",
