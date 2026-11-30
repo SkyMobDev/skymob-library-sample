@@ -12,11 +12,11 @@ importers:
         specifier: ^0.1.75
         version: 0.1.75(three@0.187.0)
       '@skymobdev/sdk':
-        specifier: ^0.2.2
-        version: 0.2.2(@skymobdev/cad-mock@0.1.75(three@0.187.0))(three@0.187.0)
+        specifier: ^0.2.3
+        version: 0.2.3(@skymobdev/cad-mock@0.1.75(three@0.187.0))(three@0.187.0)
       '@skymobdev/standard-catalog-types':
-        specifier: ^0.1.2
-        version: 0.1.2(@skymobdev/sdk@0.2.2(@skymobdev/cad-mock@0.1.75(three@0.187.0))(three@0.187.0))
+        specifier: ^0.1.4
+        version: 0.1.4(@skymobdev/sdk@0.2.3(@skymobdev/cad-mock@0.1.75(three@0.187.0))(three@0.187.0))
       '@types/three':
         specifier: ^0.187.0
         version: 0.187.0
@@ -175,17 +175,17 @@ packages:
     peerDependencies:
       three: ^0.187.0
 
-  '@skymobdev/sdk@0.2.2':
-    resolution: {integrity: sha512-FeQO/FgnKXnOnyy0qDrJEaxlmoYy8sTmcCIwfbnu7AAp66q3Yr/Z0JdZq/jTd3sUzXPirOEmCOIsuvzJvWZCVA==, tarball: https://github.com/SkyMobDev/npm/releases/download/pool/skymobdev-sdk-0.2.2.tgz}
+  '@skymobdev/sdk@0.2.3':
+    resolution: {integrity: sha512-rkBmhwvWyVvcKD71v6uxuXEss2K0690mIhJnCDsfsFPnCg+uzi0qlxRhqN3IRogy+K3/ASpOSf9OUDoF5wwQ/w==, tarball: https://github.com/SkyMobDev/npm/releases/download/pool/skymobdev-sdk-0.2.3.tgz}
     hasBin: true
     peerDependencies:
       '@skymobdev/cad-mock': '>=0.1.3'
       three: '>=0.187.0'
 
-  '@skymobdev/standard-catalog-types@0.1.2':
-    resolution: {integrity: sha512-MYSDaQDS6/zLRIkkqcuq9Mz5tRYZIDyzZ3V5mSJnEZTU2ieoT//NNFQgcV6uXtEq9t+ksRY+6mUeNRtOndhtGw==, tarball: https://github.com/SkyMobDev/npm/releases/download/pool/skymobdev-standard-catalog-types-0.1.2.tgz}
+  '@skymobdev/standard-catalog-types@0.1.4':
+    resolution: {integrity: sha512-Ds7xRJX/gD4lyFTYIcIVbn0qST2KpeSfcNheqYsyRr7iI4KcmJ/ycmwf19puc92KRrvN/6Ion+E/lzjtKiGYlw==, tarball: https://github.com/SkyMobDev/npm/releases/download/pool/skymobdev-standard-catalog-types-0.1.4.tgz}
     peerDependencies:
-      '@skymobdev/sdk': ^0.2.2
+      '@skymobdev/sdk': ^0.2.3
 
   '@standard-schema/spec@1.1.0':
     resolution: {integrity: sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w==}
@@ -707,7 +707,7 @@ snapshots:
     dependencies:
       three: 0.187.0
 
-  '@skymobdev/sdk@0.2.2(@skymobdev/cad-mock@0.1.75(three@0.187.0))(three@0.187.0)':
+  '@skymobdev/sdk@0.2.3(@skymobdev/cad-mock@0.1.75(three@0.187.0))(three@0.187.0)':
     dependencies:
       '@skymobdev/cad-mock': 0.1.75(three@0.187.0)
       fast-check: 4.10.2
@@ -730,9 +730,9 @@ snapshots:
       - tsx
       - yaml
 
-  '@skymobdev/standard-catalog-types@0.1.2(@skymobdev/sdk@0.2.2(@skymobdev/cad-mock@0.1.75(three@0.187.0))(three@0.187.0))':
+  '@skymobdev/standard-catalog-types@0.1.4(@skymobdev/sdk@0.2.3(@skymobdev/cad-mock@0.1.75(three@0.187.0))(three@0.187.0))':
     dependencies:
-      '@skymobdev/sdk': 0.2.2(@skymobdev/cad-mock@0.1.75(three@0.187.0))(three@0.187.0)
+      '@skymobdev/sdk': 0.2.3(@skymobdev/cad-mock@0.1.75(three@0.187.0))(three@0.187.0)
 
   '@standard-schema/spec@1.1.0': {}
 
