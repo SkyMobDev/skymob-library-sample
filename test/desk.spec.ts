@@ -193,7 +193,6 @@ describe("desk", () => {
       baseline: {},
       seed: 1,
       numRuns: 200,
-      // What `skymob-lib soak` fails a configuration for, pieces running into each other included.
       oracle: soakOracle(),
     })
     expect(run.violations ?? [], JSON.stringify(run.counterexample)).toEqual([])

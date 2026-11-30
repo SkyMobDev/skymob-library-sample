@@ -70,9 +70,9 @@ const frontMaterialGroup: ConfigGroupDef<typeof frontMaterialSchema> = {
 }
 
 /**
- * Drawer and Door Cabinet: a standard-catalog cabinet box with a 100 mm batten on edge at the top
- * front and back stretchers, split by a horizontal divider into a 150 mm drawer section at the
- * bottom and a pivot door above.
+ * Drawer and Door Cabinet: a standard-catalog cabinet box with back stretchers and a batten on edge
+ * at the top front, split by a horizontal divider into a drawer section at the bottom and a pivot
+ * door above.
  */
 export const buildDrawerDoorCabinet = (libContext: ModuleLibraryContext): ModuleDefinition[] => {
   const cabinetBox = CABINET_BOX.resolve(libContext)
@@ -211,8 +211,8 @@ export const buildDrawerDoorCabinet = (libContext: ModuleLibraryContext): Module
           label: "Door",
           i18nKey: i18nKey("drawer-door-cabinet.door"),
           aiContext:
-            "The pivot door in the top section, under the cabinet's top batten; its materials " +
-            "come from frontMaterial.",
+            "The pivot door in the top section, in front of the cabinet's top batten; its " +
+            "materials come from frontMaterial.",
         },
         sharedConfigRefs: [{ configKey: "frontMaterial", merge: defaultConfigMerge }],
         overrides: {
@@ -231,10 +231,10 @@ export const buildDrawerDoorCabinet = (libContext: ModuleLibraryContext): Module
     completeModule(cabinet, i18nKey("module.drawer-door-cabinet"), {
       name: "Drawer and Door Cabinet",
       aiContext:
-        "A fixed cabinet model: a cabinet box with a 100 mm batten on edge at the top front " +
-        "and back stretchers, split horizontally into a 150 mm drawer section at the bottom " +
-        "and a pivot door above. Materials are set once in structuralMaterial and " +
-        "frontMaterial. Use it only when this exact model is asked for.",
+        "A fixed cabinet model: a cabinet box with back stretchers and a batten on edge at " +
+        "the top front (100 mm by default), split horizontally into a 150 mm drawer section " +
+        "at the bottom and a pivot door above. Materials are set once in structuralMaterial " +
+        "and frontMaterial. Use it only when this exact model is asked for.",
       version: cabinetBox.version,
       ref: makeModuleRef("drawer-door-cabinet"),
       tags: [

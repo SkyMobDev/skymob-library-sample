@@ -11,7 +11,7 @@ export const libraryEn = defineTranslations({
     type: TranslatedItemType.Module,
     label: "Drawer and Door Cabinet",
     description:
-      "A cabinet box without a top panel, with regular back stretchers, divided horizontally into a drawer on the bottom and a pivot door on top.",
+      "A cabinet box with a batten on edge at the top front and regular back stretchers, divided horizontally into a drawer on the bottom and a pivot door on top.",
     tags: ["cabinet", "drawer", "door"],
   },
   "drawer-door-cabinet.divider": {
