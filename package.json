@@ -24,8 +24,8 @@
   },
   "devDependencies": {
     "@skymobdev/cad-mock": "^0.1.75",
-    "@skymobdev/sdk": "^0.2.3",
-    "@skymobdev/standard-catalog-types": "^0.1.4",
+    "@skymobdev/sdk": "^0.2.4",
+    "@skymobdev/standard-catalog-types": "^0.1.5",
     "@types/three": "^0.187.0",
     "three": "^0.187.0",
     "typescript": "^6.0.2",
