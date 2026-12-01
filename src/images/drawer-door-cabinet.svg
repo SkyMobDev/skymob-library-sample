@@ -13,7 +13,7 @@
   </defs>
   <!-- Carcass -->
   <rect x="20" y="14" width="88" height="100" rx="2" fill="#F9FAFB" stroke="#6B7280" stroke-width="1.5"/>
-  <!-- Top mask strip -->
+  <!-- Top batten -->
   <rect x="22" y="16" width="84" height="8" fill="#D1D5DB" stroke="#6B7280" stroke-width="1"/>
   <!-- Center divider -->
   <rect x="61" y="24" width="6" height="88" fill="#E5E7EB" stroke="#6B7280" stroke-width="1"/>

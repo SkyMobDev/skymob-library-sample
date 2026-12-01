@@ -1,6 +1,5 @@
 import {
   completeModule,
-  composeModules,
   composeMultiSlot,
   type ConfigGroupDef,
   defaultConfigMerge,
@@ -17,7 +16,6 @@ import {
   DIVIDER,
   DRAWER_GROUP,
   JOIN_SYSTEMS,
-  MASK,
   PIVOT_DOOR,
 } from "@skymobdev/standard-catalog-types"
 import { i18nKey } from "../i18n"
@@ -27,8 +25,8 @@ const structuralMaterialSchema = defineSchema({
   board: {
     ...makeBoardParam("Board", i18nKey("drawer-door-cabinet.structuralMaterial.board")),
     aiContext:
-      "One board for every structural part of the model (carcass, divider, drawer box " +
-      "sides and bottom, top stile), set in one place.",
+      "One board for every structural part of the model (carcass with its top batten, " +
+      "divider, drawer box sides and bottom), set in one place.",
   },
   edges: {
     ...makeEdgebandParam("Edges", i18nKey("drawer-door-cabinet.structuralMaterial.edges")),
@@ -47,7 +45,7 @@ const frontMaterialSchema = defineSchema({
   },
 })
 
-/** Board and edgeband for the cabinet box, the divider, the drawer body and the top stile. */
+/** Board and edgeband for the cabinet box, the divider and the drawer body. */
 const structuralMaterialGroup: ConfigGroupDef<typeof structuralMaterialSchema> = {
   schema: structuralMaterialSchema,
   paramBase: {
@@ -72,45 +70,15 @@ const frontMaterialGroup: ConfigGroupDef<typeof frontMaterialSchema> = {
 }
 
 /**
- * Drawer and Door Cabinet: a standard-catalog cabinet box with no top and back stretchers, split by a
- * horizontal divider into a 150 mm drawer section at the bottom and a pivot door with a 100 mm top
- * stile above.
+ * Drawer and Door Cabinet: a standard-catalog cabinet box with back stretchers and a batten on edge
+ * at the top front, split by a horizontal divider into a drawer section at the bottom and a pivot
+ * door above.
  */
 export const buildDrawerDoorCabinet = (libContext: ModuleLibraryContext): ModuleDefinition[] => {
   const cabinetBox = CABINET_BOX.resolve(libContext)
   const divider = DIVIDER.resolve(libContext)
   const drawerGroup = DRAWER_GROUP.resolve(libContext)
   const pivotDoor = PIVOT_DOOR.resolve(libContext)
-  const mask = MASK.resolve(libContext)
-
-  // The door with a mask that keeps only its top bar, 100 mm, above it.
-  const doorWithTopStile = composeModules(
-    {
-      module: pivotDoor,
-      overrides: {
-        excluded: ["standalone", "standaloneHeight", "standaloneWidth", "openAreaKey"],
-        replacements: { standalone: false, openAreaKey: "front-open-area" },
-      },
-    },
-    {
-      module: mask,
-      paramBase: {
-        label: "Top Stile",
-        i18nKey: i18nKey("drawer-door-cabinet.topStile"),
-        aiContext: "Fixed 100 mm strip (a mask with only its top bar) above the door.",
-      },
-      childKey: "topStile",
-      parentSlot: "child",
-      overrides: {
-        excluded: ["standalone", "standaloneWidth", "standaloneHeight"],
-        replacements: { standalone: false },
-        seed: {
-          frameWidths: { top: 100, bottom: 0, left: 0, right: 0 },
-          joinSystem: JOIN_SYSTEMS.DFIX,
-        },
-      },
-    }
-  )
 
   const cabinet = composeMultiSlot({
     parent: {
@@ -119,7 +87,8 @@ export const buildDrawerDoorCabinet = (libContext: ModuleLibraryContext): Module
         excluded: [],
         replacements: {},
         seed: {
-          topSide: "None",
+          topSide: "FrontVerticalStretcher",
+          topFrontStretcherHeight: 100,
           backSide: "RegularStretchers",
           joinSystem: JOIN_SYSTEMS.DFIX,
         },
@@ -237,28 +206,21 @@ export const buildDrawerDoorCabinet = (libContext: ModuleLibraryContext): Module
       },
       door: {
         slotIndex: 1,
-        module: doorWithTopStile,
+        module: pivotDoor,
         paramBase: {
           label: "Door",
           i18nKey: i18nKey("drawer-door-cabinet.door"),
           aiContext:
-            "The pivot door in the top section, under its top stile; its materials come from " +
-            "frontMaterial and structuralMaterial.",
+            "The pivot door in the top section, in front of the cabinet's top batten; its " +
+            "materials come from frontMaterial.",
         },
-        sharedConfigRefs: [
-          { configKey: "frontMaterial", merge: defaultConfigMerge },
-          {
-            configKey: "structuralMaterial",
-            merge: mapParamsNested("topStile", { board: "board", edges: "edges" }),
-          },
-        ],
+        sharedConfigRefs: [{ configKey: "frontMaterial", merge: defaultConfigMerge }],
         overrides: {
-          excluded: [],
-          replacements: {},
+          excluded: ["standalone", "standaloneHeight", "standaloneWidth", "openAreaKey"],
+          replacements: { standalone: false, openAreaKey: "front-open-area" },
           paramPropertyOverrides: {
             board: { level: "advanced" },
             edges: { level: "advanced" },
-            topStile: { level: "advanced" },
           },
         },
       },
@@ -269,10 +231,10 @@ export const buildDrawerDoorCabinet = (libContext: ModuleLibraryContext): Module
     completeModule(cabinet, i18nKey("module.drawer-door-cabinet"), {
       name: "Drawer and Door Cabinet",
       aiContext:
-        "A fixed cabinet model: a cabinet box with no top panel and back stretchers, split " +
-        "horizontally into a 150 mm drawer section at the bottom and a pivot door with a 100 " +
-        "mm top stile above. Materials are set once in structuralMaterial and frontMaterial. " +
-        "Use it only when this exact model is asked for.",
+        "A fixed cabinet model: a cabinet box with back stretchers and a batten on edge at " +
+        "the top front (100 mm by default), split horizontally into a 150 mm drawer section " +
+        "at the bottom and a pivot door above. Materials are set once in structuralMaterial " +
+        "and frontMaterial. Use it only when this exact model is asked for.",
       version: cabinetBox.version,
       ref: makeModuleRef("drawer-door-cabinet"),
       tags: [
@@ -281,7 +243,6 @@ export const buildDrawerDoorCabinet = (libContext: ModuleLibraryContext): Module
           ...divider.tags,
           ...drawerGroup.tags,
           ...pivotDoor.tags,
-          ...mask.tags,
         ]),
       ],
     }),

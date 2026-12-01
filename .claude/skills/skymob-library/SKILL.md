@@ -145,6 +145,10 @@ Run these after every change, in this order:
 | 4 | `npx tsc --noEmit` | there is no output |
 | 5 | `npx skymob-lib dev` | the module looks right in the workbench |
 
+Before calling a module done, soak it: `npx skymob-lib soak --module <module-id>` fuzzes the built
+module with random configurations for 10 minutes and also fails pieces that run into each other.
+`skymob-testing` covers the soak, its settings and its saved failures.
+
 ### Reading `check`
 
 `check` loads `dist/<id>.js` in the sandbox the way the designer does. It materializes each module
@@ -176,18 +180,11 @@ range.
 
 ```ts
 import { mockRepository } from "@skymobdev/cad-mock"
-import { baseOracle, createModuleTestbed, loadStandardCatalog } from "@skymobdev/sdk/testing"
+import { baseOracle, createLibraryTestbed } from "@skymobdev/sdk/testing"
 import { expect, it } from "vitest"
-import { libMain } from "../src"
+import * as library from "../src"
 
-const standard = loadStandardCatalog()
-const testbed = createModuleTestbed({
-  repository: mockRepository,
-  hardware: standard.hardwareMain ? [standard.hardwareMain] : [],
-  joins: standard.joinMain ? [standard.joinMain] : [],
-  rules: standard.rulesMain ? [standard.rulesMain] : [],
-  libraries: [...(standard.libMain ? [standard.libMain] : []), libMain],
-})
+const testbed = createLibraryTestbed(library, { repository: mockRepository })
 
 // The object from check's FAIL line.
 const reported: Record<string, unknown> = { depth: 0 }
@@ -200,7 +197,8 @@ it("shelf builds the configuration check reported", () => {
 
 `testbed.materialize` runs `bindParams` and `materialize` in-process on the library's source, so a
 breakpoint or `console.warn` inside the module works here. `fuzzModule(testbed, ref, { baseline: {},
-seed: 1, numRuns: 200 })` runs a longer fuzz than `check`.
+seed: 1, numRuns: 200 })` runs a longer fuzz than `check`; `skymob-testing` has the rest of the
+testing kit.
 
 ### The workbench
 

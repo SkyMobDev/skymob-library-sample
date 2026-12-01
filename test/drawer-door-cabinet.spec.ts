@@ -1,34 +1,27 @@
 import { mockRepository } from "@skymobdev/cad-mock"
 import { BOARD_MATERIAL_SLOT, makeBoardParam } from "@skymobdev/sdk/authoring"
 import {
-  createModuleTestbed,
+  createLibraryTestbed,
   flattenPieceNodes,
-  loadStandardCatalog,
+  soakOracle,
   type TestMaterialization,
 } from "@skymobdev/sdk/testing"
 import { describe, expect, it } from "vitest"
-import { libMain, makeModuleRef } from "../src"
-import stdlibBuild from "./fixtures/stdlib-drawer-door-cabinet.json"
+import * as library from "../src"
 
-const standard = loadStandardCatalog()
-const testbed = createModuleTestbed({
-  repository: mockRepository,
-  hardware: standard.hardwareMain ? [standard.hardwareMain] : [],
-  joins: standard.joinMain ? [standard.joinMain] : [],
-  rules: standard.rulesMain ? [standard.rulesMain] : [],
-  libraries: [...(standard.libMain ? [standard.libMain] : []), libMain],
-})
-const CABINET = makeModuleRef("drawer-door-cabinet")
+const testbed = createLibraryTestbed(library, { repository: mockRepository })
+const CABINET = library.makeModuleRef("drawer-door-cabinet")
 
 const board = (id: string) => ({ isRef: true, refKind: "board", id })
 const edge = (id: string) => ({ isRef: true, refKind: "edge", id })
+const hardware = (id: string) => ({ isRef: true, refKind: "hardware", id })
 const materials = {
   structuralMaterial: { board: board("oak-25"), edges: edge("white-edge") },
   frontMaterial: { board: board("walnut-18"), edges: edge("white-edge") },
 }
 
-/** The parameter sets `fixtures/stdlib-drawer-door-cabinet.json` was recorded with. */
-const CASES: Record<keyof typeof stdlibBuild, Record<string, unknown>> = {
+/** The parameter sets whose builds `fixtures/drawer-door-cabinet.json` records. */
+const CASES: Record<string, Record<string, unknown>> = {
   defaults: {},
   sized: { width: 600, height: 900, depth: 550 },
   materials,
@@ -58,11 +51,33 @@ const describeBuild = ({ mat, diagnostics }: TestMaterialization) =>
   )
 
 describe("drawer-door-cabinet", () => {
-  it("builds what the standard catalog's model built, for each recorded parameter set", () => {
-    for (const [name, params] of Object.entries(CASES)) {
-      const built = describeBuild(testbed.materialize(CABINET, params))
-      expect(built, name).toEqual(stdlibBuild[name as keyof typeof stdlibBuild])
-    }
+  it("builds the recorded pieces for each recorded parameter set", async () => {
+    const builds = Object.fromEntries(
+      Object.entries(CASES).map(([name, params]) => [
+        name,
+        describeBuild(testbed.materialize(CABINET, params)),
+      ])
+    )
+    await expect(`${JSON.stringify(builds, null, 1)}
+`).toMatchFileSnapshot(
+      "fixtures/drawer-door-cabinet.json"
+    )
+  })
+
+  it("keeps its batten clear of the door's handle stretcher", () => {
+    const { mat, diagnostics } = testbed.materialize(CABINET, {
+      ...materials,
+      drawers: { slideModel: hardware("blum-standard-slide-400") },
+      door: {
+        hingeModel: hardware("blum-71b3550"),
+        pullHandle: hardware("handle-linear-profile"),
+      },
+    })
+    const roles = flattenPieceNodes(mat.root).map((p) => p.role)
+    expect(roles).toContain("piece.top-stretcher-front-vertical")
+    expect(roles.filter((role) => String(role).includes("handle"))).not.toEqual([])
+    expect(diagnostics).toEqual([])
+    expect(soakOracle()({ mat, diagnostics })).toEqual([])
   })
 
   it("takes the active board preset when its material groups are unset", () => {

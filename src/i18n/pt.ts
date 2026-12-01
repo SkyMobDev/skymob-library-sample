@@ -12,7 +12,7 @@ export const libraryPt = defineTranslations({
     type: TranslatedItemType.Module,
     label: "Armário com Gaveta e Porta",
     description:
-      "Uma caixa de armário sem painel superior, com travessas traseiras regulares, dividida horizontalmente com uma gaveta na parte inferior e uma porta de giro na parte superior.",
+      "Uma caixa de armário com uma travessa frontal em pé no topo e travessas traseiras regulares, dividida horizontalmente com uma gaveta na parte inferior e uma porta de giro na parte superior.",
     tags: ["armário", "gaveta", "porta"],
   },
   "drawer-door-cabinet.divider": {
@@ -29,11 +29,6 @@ export const libraryPt = defineTranslations({
     type: TranslatedItemType.Parameter,
     label: "Porta",
     description: "Configuração da seção de porta de giro na parte superior.",
-  },
-  "drawer-door-cabinet.topStile": {
-    type: TranslatedItemType.Parameter,
-    label: "Travessa Superior",
-    description: "Configuração da travessa superior na seção da porta.",
   },
   "drawer-door-cabinet.structuralMaterial": {
     type: TranslatedItemType.Parameter,

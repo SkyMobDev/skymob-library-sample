@@ -633,21 +633,13 @@ Write the `en.ts` entry before the `i18nKey("…")` that uses it.
 import { mockRepository } from "@skymobdev/cad-mock"
 import type { ModuleDefinition, ModuleRef } from "@skymobdev/sdk/authoring"
 import {
-  baseOracle, createModuleTestbed, declineWithErrorOracle, flattenPieceNodes, fuzzModule,
-  loadStandardCatalog,
+  baseOracle, createLibraryTestbed, declineWithErrorOracle, flattenPieceNodes, fuzzModule,
 } from "@skymobdev/sdk/testing"
 import { describe, expect, it } from "vitest"
-import { libMain } from "../src"
+import * as library from "../src"
 import { LIBRARY_ID } from "../src/info"
 
-const standard = loadStandardCatalog()
-const testbed = createModuleTestbed({
-  repository: mockRepository,
-  hardware: standard.hardwareMain ? [standard.hardwareMain] : [],
-  joins: standard.joinMain ? [standard.joinMain] : [],
-  rules: standard.rulesMain ? [standard.rulesMain] : [],
-  libraries: [...(standard.libMain ? [standard.libMain] : []), libMain],
-})
+const testbed = createLibraryTestbed(library, { repository: mockRepository })
 const shelf: ModuleRef = { libraryId: LIBRARY_ID, moduleId: "fixed-shelf" }
 const box: ModuleRef = { libraryId: LIBRARY_ID, moduleId: "open-box" }
 type UserParams = Parameters<ModuleDefinition["bindParams"]>[0]
@@ -737,6 +729,10 @@ names the module and what broke:
   configurations the module really cannot build.
 - `note: host-only globals appear in the source: …`: names such as `document`, usually from
   `three`. Information only.
+
+Before calling a module done, soak it: `npx skymob-lib soak --module <module-id>` fuzzes the built
+module with random configurations for 10 minutes and also fails pieces that run into each other.
+`skymob-testing` covers the soak, its settings and its saved failures.
 
 In the workbench (`npx skymob-lib dev`, http://localhost:5273) pick the module, change its
 params, and look at the pieces, edgeband and join hardware in the 3D view. The Dev Tools button
