@@ -50,7 +50,10 @@ Before writing code, settle these with the user, as bullets in one round:
 - sub-assemblies inside a cell (a door with shelves behind it), each its own `composeModules` chain;
 - values the composite fixes (hidden), values it only defaults (seeded), and values the user sets
   once for several children (config groups);
-- whether a cell's position depends on a setting (drawers left or right).
+- whether a cell's position depends on a setting (drawers left or right);
+- for hinged doors beside a divider, in furniture terms: which side does each door hinge on? If
+  exactly one hinges on the divider, should it cover the whole divider, with full-overlay hinges,
+  or should the two doors share it, with half-overlay hinges on that door (section 3)?
 
 Build bottom-up: sub-assemblies first, the outer composite last. A sub-assembly used by two
 composites goes in a shared factory taking `libContext`, such as `src/modules/partials.ts`.
@@ -176,6 +179,50 @@ Cell rules:
 - A horizontal divider numbers cells bottom up, a vertical one left to right.
 - Slots the parent or a child leaves unconsumed stay on the composite, so it can be a parent in turn.
 
+### Hinged doors beside a divider
+
+A hinge suits the part of a panel's edge that its door covers: its `spec.mountingMode` is
+`full-overlay`, `half-overlay` or `inset`. An overlay door on a cabinet's outer side covers the
+whole edge, less the gap, so it takes a full-overlay hinge. A divider's `dividerOwnership`, with
+one `{ ownership }` entry per divider, says which front covers its edge:
+
+| `ownership` | front before it (left or bottom) | front after it (right or top) |
+|---|---|---|
+| `split` (default) | half | half |
+| `before` | all | none |
+| `after` | none | all |
+
+For the doors on both sides of a vertical divider:
+
+| hinged on the divider | `ownership` | hinges |
+|---|---|---|
+| neither door | `split` | full overlay on both |
+| both doors | `split` | half overlay on both |
+| one door | `split` | half overlay on that door, full overlay on the other |
+| one door | `before` for the left door, `after` for the right | full overlay on both |
+
+This table is for an 18 mm divider and a 2 mm `minReveal`. Check other sizes in a spec.
+
+- `pivotSide` faces the divider on a door hinged there: `right` for the left door, `left` for the
+  right one. Otherwise the door hinges on its outer side. A middle cell has no outer side, so
+  treat the divider on each side of it separately.
+- With `split`, a door hinged on the divider covers half its edge even when the other door hinges
+  on its outer side. With `before` or `after`, the door that covers none of the edge cannot hinge
+  there with any hinge.
+- With `before` or `after` and equal sections, the door that covers the whole edge is wider by the
+  divider's thickness. To make the doors equal, move the divider half its thickness toward that
+  door. A `fixed` section does this for one cabinet width only.
+- `no-suitable-plate-height` means that even the hinge's smallest overlay is more than the edge
+  allows; its `mountMode` names the hinge's mounting. A hinge with too little overlay gives no
+  error: its door is narrower and the gap wider, so check both.
+- Each door has its own `hingeModel`, and a hinge preset fills every door that leaves it unset. Set
+  it on each door that needs a different hinge, from the user's catalog: the mock catalog's ids
+  are only for tests. When a setting moves a door to another cell, its `pivotSide` must change too.
+- A `double` door beside a divider needs its cell to cover the whole edge. A logical divider cannot
+  carry hinges, and leaves no gap between the doors beside it.
+- Offer the user both constructions only when exactly one door hinges on the divider. They change
+  the hinges to buy, and either the divider's position or the doors' widths.
+
 ## 4. Typed standard-catalog modules
 
 Add `@skymobdev/standard-catalog-types` to `devDependencies`. It exports one constant per catalog
@@ -223,7 +270,8 @@ write `excluded: [], replacements: {}` when you only need `seed`.
 | `paramPropertyOverrides` | per key: `level`, `label`, `i18nKey`, `aiContext`, `default`, `min`, `max`, `minLength`, `maxLength`; a `default` wins over the seed for that key, in the panel and when the module builds |
 
 The user's values merge over the seed key by key, inside nested params too: a user value for one
-key of a seeded nested param keeps the seed's other keys. A `seed` or `paramPropertyOverrides` key
+key of a seeded nested param keeps the seed's other keys. On the parent, config-group values merge
+under both in the same way. A `seed` or `paramPropertyOverrides` key
 the part's schema lacks reports the `bug` `override-unknown-key`, which fails `check`.
 
 Priority, lowest first: config-group merges (parent only), `seed` (with each
@@ -408,6 +456,14 @@ export const buildDrawerAndDoorUnit = (libContext: ModuleLibraryContext): Module
         paramBase: { label: "Door", i18nKey: i18nKey("drawer-and-door-unit.door") },
         sharedConfigRefs: [
           { configKey: "carcass", merge: mapParamsNested("shelves", { board: "board", edges: "edges" }) },
+          {
+            // The door hinges on its outer side, away from the drawers.
+            configKey: "layout",
+            merge: (shared, params) => ({
+              ...params,
+              pivotSide: params.pivotSide ?? (shared.drawerSide === "left" ? "right" : "left"),
+            }),
+          },
         ],
       },
     },
@@ -557,6 +613,8 @@ describe("drawer-and-door-unit", () => {
 ```
 
 The routing tests read `resolved`, the params the module was built with; add one per config group.
+For a group routed into a nested param, also set another key of that same nested param, and check
+that the group's values still reach it. `skymob-testing` lists what fuzzing cannot see.
 
 ## 11. Verify
 

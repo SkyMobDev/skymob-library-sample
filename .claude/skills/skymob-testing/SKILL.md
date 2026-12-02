@@ -136,6 +136,26 @@ edgeband and hardware ref in `baseline` one at a time and fails when a piece dis
 material changes how a piece looks, never whether it is there. Give it a `baseline` with every
 ref set.
 
+### What the oracles cannot see
+
+No oracle knows where a piece belongs, or which material, band or hole it should have, so a wrong
+module can pass `check` and the soak. Cover these with specs, on both sides if the module can be
+mirrored, and with each construction the parent offers (its top, how its sides meet the top and
+bottom):
+
+- **Place:** each piece and hardware insert against the opening or panel it belongs to, such as an
+  overlay door inside its opening's `external` rect. Try every kind of fitting that adds pieces:
+  a profile handle can add a stretcher behind the door.
+- **Holes:** pair them by `matchingGroup`. Dowel and minifix holes meet at one point. VB and DFix
+  holes are on different faces, so compare their positions along the joint. A screw drills one
+  board only. New holes must also clear those already on the same board.
+- **Material, edgebands and grain** of each visible piece, with the materials set and unset.
+- **Routed values:** for a config group routed into a nested param, set another key of that same
+  nested param, then check that the group's values still reach it.
+- **Suggestions:** start from a configuration with only that error. Build with each suggested
+  value, each listed option and each finite end of the range; where the range leaves out an end,
+  use a value just inside it. Expect no errors.
+
 ## 4. Soaking
 
 ```
@@ -209,6 +229,7 @@ seed. The folder ignores itself in git.
 ## 5. Done
 
 A module is done when:
-- its specs pass, including one per refused configuration it reports;
+- its specs pass, including one per refused configuration it reports, and those for what the
+  oracles cannot see (section 3);
 - `check` prints `ok` for it;
 - a soak of at least 10 minutes on it passes, and `--replay` leaves nothing saved.

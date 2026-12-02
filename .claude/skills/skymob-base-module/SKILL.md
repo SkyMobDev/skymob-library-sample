@@ -399,10 +399,17 @@ space the child fills:
 |---|---|---|---|---|
 | `left-side`, `right-side` | the sides' inner faces | front → back | bottom → top | depth × height |
 | `bottom-side`, `top-side` | the inner faces of bottom and top | left → right | front → back | width × depth |
+| `left-edge`, `right-edge` | the sides' front edges | bottom → top | inner → outer face | length × thickness |
+| `bottom-edge` | the bottom's front edge | left → right | inner → outer face | length × thickness |
+| `top-edge` | the top's front edge | right → left | inner → outer face | length × thickness |
 
-The left and right frames mirror each other, so one `(u, v)` is the same spot on both sides.
-`*-edge` kinds are front edges, `*-external` kinds outer faces; `back-side` and `front-side`
-exist when the host provides them.
+These directions hold in an interior with no divider, when each panel is added with section 11's
+normal and no twist. There, `top-edge` and `bottom-edge` run in opposite directions: a margin at the
+same end of the opening is `left` on one and `right` on the other. In a divider's cell, work out
+where an edge starts and which way it runs from `surface.toPiecePosition` and the piece's
+placement. The left and right `*-side` frames mirror each other, so one `(u, v)` is the same spot
+on both sides. `*-external` kinds are outer faces; `back-side` and `front-side` exist when the
+host provides them.
 
 With no host (`skymob-lib check`, the testbed, the workbench, a module placed on its own in the
 designer), a module receives a free context: a box volume whose size depends on the caller (about
@@ -545,6 +552,34 @@ board's thickness, and edgeband and piece nodes follow section 3:
   mount on.
 - Several slots: split the space with `splitSupportingContext` or `multiSplitSupportingContext`.
 
+When a panel in the doors' plane closes part of the front and the interior keeps its full width,
+the opening is narrower than the interior. These steps suit a door hinged on the open side:
+
+- Give the opening its own supports, `new Map(structure)`. In the example above, `supports` and
+  `structure` are one map, so removing a kind from one removes it from both, and what goes inside
+  loses its place.
+- At the closed side, put that edge of `internal` and `external` at the same x: one gap (2 mm, for
+  example) past the closed part, inside the opening. With no support there, a door leaves no gap
+  of its own. Leave the rects' other edges as they are. Taking the same width off both rects puts
+  the door over the closed part.
+- Leave the closed side's kinds (`left-*` or `right-*`) out of `supports`. A door hinged there
+  reports an error, and so does a `double` one.
+- Trim `top-side` and `bottom-side` in `supports` to the opening with `restrict`. If your own
+  modules read `top-edge` and `bottom-edge`, trim those too: the margin on `top-edge` goes on the
+  opposite end from the other three (section 8). Work out each margin from that surface's own
+  ends: the front edge of a top or bottom that covers the sides is longer than the interior.
+- Keep `volume` and `structure` whole. Shelves fill them.
+
+Do not place other fronts straight in this opening. The catalog's dividers take their size from
+the opening, its masks and sliding doors expect one as wide as the interior, and drawers need a
+support on each side for their slides. One in the wrong place may give no diagnostic.
+
+With the front closed on the left, then on the right, build each door the module should take, with
+each hinge side and each kind of handle. Check that it stays inside `external`, and that every
+piece and hardware insert it adds (a handle's stretcher, a Gola profile) is where it belongs. If
+one is wrong, tell the user which one and where it lands, and leave it out of the composites.
+`skymob-composite`, section 3, says which hinges suit doors beside a divider.
+
 The standard catalog (library id `stdlib`) exports no classes: your library resolves its modules
 at run time. `@skymobdev/standard-catalog-types` (a devDependency) exports one typed dependency
 per catalog module, so `PIVOT_DOOR.resolve(this.libContext)` returns the pivot door typed by its
@@ -626,6 +661,8 @@ export const i18nResources: LanguageResources = {
 Write the `en.ts` entry before the `i18nKey("…")` that uses it.
 
 ## 13. Tests
+
+`skymob-testing` lists what fuzzing cannot see and how to test it.
 
 `test/fixed-shelf.spec.ts`, testing the shelf alone, under fuzzing, and hosted in the open box:
 
@@ -747,6 +784,7 @@ composite (skymob-composite).
 |---|---|---|
 | a child sits in the host's corner or outside it | `fixed()` with coordinates in the wrong frame | position against the host's support surfaces |
 | `bug` `module.unable_to_place_pieces` | covering face and edge differ in size | restrict the covering face to the edge's length |
+| a front lands on the closed part of the front, with no error | wrong rects or supports, or a module that needs a full-width opening | follow section 11; if the module needs the full width, leave it out |
 | holes mirrored, or on the wrong end | covering face runs the other way, or the wrong edge face of a turned piece | section 8 tables; `"up"` for upside-down pieces |
 | duplicate piece uids in a host | uids made without `instanceUid` | `${instanceUid}-<name>` |
 | assembly inconsistent | a piece with neither `fixed()` nor a join, or joins that disagree | one placement per piece |
