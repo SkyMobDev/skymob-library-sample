@@ -98,22 +98,37 @@ describe("drawer-door-cabinet", () => {
     expect(materials).toEqual(Array(13).fill("oak-25"))
   })
 
-  it("routes its structural material into the drawer body beside the body's own settings", () => {
+  it("routes each material group to its parts, and into the drawer body with its join system seeded or picked", () => {
+    // A board and an edge of their own for each group, so a value in the wrong part shows.
+    const structural = { board: board("oak-25"), edges: edge("oak-edge") }
+    const front = { board: board("walnut-18"), edges: edge("walnut-edge") }
     const resolve = (params: Record<string, unknown>) =>
-      testbed.materialize(CABINET, { ...materials, ...params }).resolved
-    const routed = {
-      sidesBoard: materials.structuralMaterial.board,
-      bottomBoard: materials.structuralMaterial.board,
-      sidesEdges: materials.structuralMaterial.edges,
-    }
-    // The body's join system: the module's seed, then the user's choice.
-    expect(resolve({})).toMatchObject({
-      drawers: { bodyConstruction: { ...routed, joinSystem: JOIN_SYSTEMS.DFIX } },
+      testbed.materialize(CABINET, {
+        structuralMaterial: structural,
+        frontMaterial: front,
+        ...params,
+      }).resolved
+    const routed = (joinSystem: string) => ({
+      structureBoard: structural.board,
+      backSideBoard: structural.board,
+      edges: structural.edges,
+      divider: { board: structural.board, edges: structural.edges },
+      drawers: {
+        frontBoard: front.board,
+        frontEdges: front.edges,
+        bodyConstruction: {
+          sidesBoard: structural.board,
+          bottomBoard: structural.board,
+          sidesEdges: structural.edges,
+          joinSystem,
+        },
+      },
+      door: { board: front.board, edges: front.edges },
     })
+    // The body's join system: the module's seed, then the user's choice.
+    expect(resolve({})).toMatchObject(routed(JOIN_SYSTEMS.DFIX))
     expect(
       resolve({ drawers: { bodyConstruction: { joinSystem: JOIN_SYSTEMS.MINIFIX } } })
-    ).toMatchObject({
-      drawers: { bodyConstruction: { ...routed, joinSystem: JOIN_SYSTEMS.MINIFIX } },
-    })
+    ).toMatchObject(routed(JOIN_SYSTEMS.MINIFIX))
   })
 })
