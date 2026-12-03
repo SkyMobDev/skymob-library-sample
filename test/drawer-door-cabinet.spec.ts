@@ -6,6 +6,7 @@ import {
   soakOracle,
   type TestMaterialization,
 } from "@skymobdev/sdk/testing"
+import { JOIN_SYSTEMS } from "@skymobdev/standard-catalog-types"
 import { describe, expect, it } from "vitest"
 import * as library from "../src"
 
@@ -95,5 +96,24 @@ describe("drawer-door-cabinet", () => {
     const { mat } = testbed.materialize(CABINET, {}, { presets })
     const materials = flattenPieceNodes(mat.root).map((p) => p.material.id)
     expect(materials).toEqual(Array(13).fill("oak-25"))
+  })
+
+  it("routes its structural material into the drawer body beside the body's own settings", () => {
+    const resolve = (params: Record<string, unknown>) =>
+      testbed.materialize(CABINET, { ...materials, ...params }).resolved
+    const routed = {
+      sidesBoard: materials.structuralMaterial.board,
+      bottomBoard: materials.structuralMaterial.board,
+      sidesEdges: materials.structuralMaterial.edges,
+    }
+    // The body's join system: the module's seed, then the user's choice.
+    expect(resolve({})).toMatchObject({
+      drawers: { bodyConstruction: { ...routed, joinSystem: JOIN_SYSTEMS.DFIX } },
+    })
+    expect(
+      resolve({ drawers: { bodyConstruction: { joinSystem: JOIN_SYSTEMS.MINIFIX } } })
+    ).toMatchObject({
+      drawers: { bodyConstruction: { ...routed, joinSystem: JOIN_SYSTEMS.MINIFIX } },
+    })
   })
 })
