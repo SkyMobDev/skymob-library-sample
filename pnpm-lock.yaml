@@ -9,14 +9,14 @@ importers:
   .:
     devDependencies:
       '@skymobdev/cad-mock':
-        specifier: ^0.1.76
-        version: 0.1.76(three@0.187.0)
+        specifier: ^0.1.82
+        version: 0.1.82(three@0.187.0)
       '@skymobdev/sdk':
-        specifier: ^0.2.6
-        version: 0.2.6(@skymobdev/cad-mock@0.1.76(three@0.187.0))(three@0.187.0)
+        specifier: ^0.2.13
+        version: 0.2.13(@skymobdev/cad-mock@0.1.82(three@0.187.0))(three@0.187.0)
       '@skymobdev/standard-catalog-types':
-        specifier: ^0.1.7
-        version: 0.1.7(@skymobdev/sdk@0.2.6(@skymobdev/cad-mock@0.1.76(three@0.187.0))(three@0.187.0))
+        specifier: ^0.1.12
+        version: 0.1.12(@skymobdev/sdk@0.2.13(@skymobdev/cad-mock@0.1.82(three@0.187.0))(three@0.187.0))
       '@types/three':
         specifier: ^0.187.0
         version: 0.187.0
@@ -170,22 +170,22 @@ packages:
   '@rolldown/pluginutils@1.1.1':
     resolution: {integrity: sha512-glFIJDvLNDtJhT9qrMFWLPbvS+skxgt4L0K8Ei2YtnhPysAJnsI7nyxSJxKj4ADeKX0OLjC4ntRkwpLOoS3rwA==}
 
-  '@skymobdev/cad-mock@0.1.76':
-    resolution: {integrity: sha512-9ozJ/6cb2F3sXP1HYDtI0rg5jrX0Q+rtHQtIOqKfFxm6B6W6Li7X68WjgnredIH8VqdJiwKL36sgr4UYVxvLig==, tarball: https://github.com/SkyMobDev/npm/releases/download/pool/skymobdev-cad-mock-0.1.76.tgz}
+  '@skymobdev/cad-mock@0.1.82':
+    resolution: {integrity: sha512-V7bTOPXAyS6c9y6+kuKKSycw+Dj6giqEZ8+Kx2l/L8ROPE6uDnPtYuHmvjO3KUYgNSB8bfP2oxGlWcXoqkPqXQ==, tarball: https://github.com/SkyMobDev/npm/releases/download/pool/skymobdev-cad-mock-0.1.82.tgz}
     peerDependencies:
       three: ^0.187.0
 
-  '@skymobdev/sdk@0.2.6':
-    resolution: {integrity: sha512-iMzIrxGT4Rl7LYBS0by/kVHWJWU6bUYTwX9BXizoifDFCbevP8R+PjqFx8jGicwIeshwNxm/cLs7OVYuoM3sTA==, tarball: https://github.com/SkyMobDev/npm/releases/download/pool/skymobdev-sdk-0.2.6.tgz}
+  '@skymobdev/sdk@0.2.13':
+    resolution: {integrity: sha512-82BDH8G2+iP7hCpwqMULGHZsL0j+2fQ/UMPFe/rG0GVY8j0R0nTJLWwzkZTH46Sq951j9aNYQU43Wq0+fgz5jA==, tarball: https://github.com/SkyMobDev/npm/releases/download/pool/skymobdev-sdk-0.2.13.tgz}
     hasBin: true
     peerDependencies:
       '@skymobdev/cad-mock': '>=0.1.3'
       three: '>=0.187.0'
 
-  '@skymobdev/standard-catalog-types@0.1.7':
-    resolution: {integrity: sha512-YIMl8qBEFrfq8VI7oDvqXGIUIIitf/4J9nX5lx0TPl40oRf09lC+AnNQPrLq8Msse22dijDYwIIA4wSlAviGqg==, tarball: https://github.com/SkyMobDev/npm/releases/download/pool/skymobdev-standard-catalog-types-0.1.7.tgz}
+  '@skymobdev/standard-catalog-types@0.1.12':
+    resolution: {integrity: sha512-ImYJGUXJst/JF9aAD3YnU7GJZfL8kua/poPDu0M1uAErmyQBpoGbK0FeID5n5Y9GC9hoK4xo3D/czmEs7Y8kTQ==, tarball: https://github.com/SkyMobDev/npm/releases/download/pool/skymobdev-standard-catalog-types-0.1.12.tgz}
     peerDependencies:
-      '@skymobdev/sdk': ^0.2.6
+      '@skymobdev/sdk': ^0.2.13
 
   '@standard-schema/spec@1.1.0':
     resolution: {integrity: sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w==}
@@ -703,13 +703,13 @@ snapshots:
 
   '@rolldown/pluginutils@1.1.1': {}
 
-  '@skymobdev/cad-mock@0.1.76(three@0.187.0)':
+  '@skymobdev/cad-mock@0.1.82(three@0.187.0)':
     dependencies:
       three: 0.187.0
 
-  '@skymobdev/sdk@0.2.6(@skymobdev/cad-mock@0.1.76(three@0.187.0))(three@0.187.0)':
+  '@skymobdev/sdk@0.2.13(@skymobdev/cad-mock@0.1.82(three@0.187.0))(three@0.187.0)':
     dependencies:
-      '@skymobdev/cad-mock': 0.1.76(three@0.187.0)
+      '@skymobdev/cad-mock': 0.1.82(three@0.187.0)
       fast-check: 4.10.2
       ses: 2.3.0
       svgo: 4.1.0
@@ -730,9 +730,9 @@ snapshots:
       - tsx
       - yaml
 
-  '@skymobdev/standard-catalog-types@0.1.7(@skymobdev/sdk@0.2.6(@skymobdev/cad-mock@0.1.76(three@0.187.0))(three@0.187.0))':
+  '@skymobdev/standard-catalog-types@0.1.12(@skymobdev/sdk@0.2.13(@skymobdev/cad-mock@0.1.82(three@0.187.0))(three@0.187.0))':
     dependencies:
-      '@skymobdev/sdk': 0.2.6(@skymobdev/cad-mock@0.1.76(three@0.187.0))(three@0.187.0)
+      '@skymobdev/sdk': 0.2.13(@skymobdev/cad-mock@0.1.82(three@0.187.0))(three@0.187.0)
 
   '@standard-schema/spec@1.1.0': {}
 

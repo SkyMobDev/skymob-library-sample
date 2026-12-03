@@ -522,6 +522,8 @@ board's thickness, and edgeband and piece nodes follow section 3:
       .update(["left-side", "right-side"], (surface) => surface.restrict({ bottom: t, top: t }))
       .build()
     const front: OpenArea = {
+      // The rects count from the outer left at the underside, in the assembly's frame.
+      origin: new Vector3(-W / 2, 0, 0),
       internal: { x: t, y: t, width: W - 2 * t, height: H - 2 * t },
       external: { x: 0, y: 0, width: W, height: H },
       supports: structure,
@@ -547,14 +549,19 @@ board's thickness, and edgeband and piece nodes follow section 3:
 - `defineSupportingContext` reports a `bug` when a surface disagrees with the volume.
 - The child shares the host's `assembly`. A composite names the slot key (`child`) as its
   `parentSlot`; the standard catalog's `cabinet-box` calls its interior slot `child` too.
-- `OpenArea`: `internal` and `external` rects in the front plane, measured from the left and the
-  bottom; `normal` points from the opening into the module; `supports` are what doors and drawers
-  mount on.
+- `OpenArea`: `internal` and `external` rects in the front plane, measured right and up from
+  `origin`, a point in the assembly's frame (the outer left at the underside, above); `normal`
+  points from the opening into the module; `supports` are what doors and drawers mount on. The
+  catalog's sliding doors stand where `origin` and `internal` put them, anywhere in the front.
+  An opening without `origin` is taken as centred on X = 0, its rects' y counted from Y = 0, and
+  sliding doors stand there.
 - Several slots: split the space with `splitSupportingContext` or `multiSplitSupportingContext`.
 
 When a panel in the doors' plane closes part of the front and the interior keeps its full width,
 the opening is narrower than the interior. These steps suit a door hinged on the open side:
 
+- Build it from the whole opening, `{ ...front, internal, external, supports }`, so that it keeps
+  `origin`.
 - Give the opening its own supports, `new Map(structure)`. In the example above, `supports` and
   `structure` are one map, so removing a kind from one removes it from both, and what goes inside
   loses its place.
@@ -570,9 +577,11 @@ the opening is narrower than the interior. These steps suit a door hinged on the
   ends: the front edge of a top or bottom that covers the sides is longer than the interior.
 - Keep `volume` and `structure` whole. Shelves fill them.
 
-Do not place other fronts straight in this opening. The catalog's dividers take their size from
-the opening, its masks and sliding doors expect one as wide as the interior, and drawers need a
-support on each side for their slides. One in the wrong place may give no diagnostic.
+The catalog's sliding doors fit this opening: they stand in `internal`, and their track and floor
+guides run along the part of `top-side` and `bottom-side` inside it. Do not place other fronts
+straight in it. The catalog's dividers take their size from the opening, its masks expect one as
+wide as the interior, and drawers need a support on each side for their slides. One in the wrong
+place may give no diagnostic.
 
 With the front closed on the left, then on the right, build each door the module should take, with
 each hinge side and each kind of handle. Check that it stays inside `external`, and that every
