@@ -53,7 +53,10 @@ difference. Once you have reviewed it, `pnpm test -u` records the new build. The
 `soakOracle()` on the cabinet with hinges and a linear profile handle on its door.
 
 The cabinet passes on only the group materials the user picked, so under a board preset every part
-with an unset group takes the preset's board; the spec checks that too.
+with an unset group takes the preset's board; the spec checks that too. It also checks the parts
+each material group reaches, the drawer body among them. The cabinet seeds the drawer body with the
+DFix join system, and the spec checks the routing with that seed and with a join system the user
+picks.
 
 ## Soak
 
